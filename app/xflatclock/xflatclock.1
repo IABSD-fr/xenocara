@@ -1,0 +1,115 @@
+.\" Copyright (c) 2026 Julien Guezennec (JulienWeb.fr)
+.\"
+.\" Permission is hereby granted, free of charge, to any person obtaining a copy
+.\" of this software and associated documentation files (the "Software"), to deal
+.\" in the Software without restriction, including without limitation the rights
+.\" to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+.\" copies of the Software, and to permit persons to whom the Software is
+.\" furnished to do so, subject to the following conditions:
+.\"
+.\" The above copyright notice and this permission notice shall be included in
+.\" all copies or substantial portions of the Software.
+.\"
+.\" THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+.\" IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+.\" FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+.\" AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+.\" LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+.\" OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+.\" SOFTWARE.
+.\"
+.Dd December 30, 2026
+.Dt XFLATCLOCK 1
+.Os
+.Sh NAME
+.Nm xflatclock
+.Nd flat clock in three dimensions for X
+.Sh SYNOPSIS
+.Nm xflatclock
+.Bk -words
+.Op Fl still
+.Op Fl unix
+.Op Fl dial Ar color
+.Op Fl display Ar display
+.Op Fl geometry Ar geometry
+.Op Fl style Ar style
+.Ek
+.Sh DESCRIPTION
+.Nm
+displays the time on a round watch which tilts to face the pointer.
+.Pp
+The options are as follows:
+.Bl -tag -width Ds
+.It Fl dial Ar color
+Set the color of the dial, by name or as
+.Sm off
+.Cm # Ar rrggbb .
+.Sm on
+Hands and digits turn black or white if they could not be read otherwise.
+.It Fl display Ar display
+Connect to the X server
+.Ar display .
+.It Fl geometry Ar geometry
+Set the size and position of the window, as described in
+.Xr X 7 .
+The size includes the shadow of the watch.
+The default is 164x164, the smallest is 32x32.
+.It Fl still
+Do not tilt the watch.
+.It Fl style Ar style
+Select one of the following watches:
+.Pp
+.Bl -tag -width station -compact
+.It Cm julien
+Yellow dial, red second hand, date.
+This is the default.
+.It Cm 2013
+Teal dial, translucent hands, date.
+.It Cm mono
+Black dial, digits at the quarters.
+.It Cm station
+White dial, red second hand.
+.It Cm classic
+Dark blue dial, roman numerals, date.
+.It Cm minimal
+Gray dial, no digits, no second hand.
+.El
+.It Fl unix
+Show the Unix time, in seconds since the Epoch, instead of the date.
+.El
+.Pp
+The watch is redrawn when the second changes, and up to 30 times
+per second while it tilts.
+Nothing is drawn while the window is hidden.
+.Sh ENVIRONMENT
+.Bl -tag -width DISPLAY
+.It Ev DISPLAY
+The X server to connect to, unless
+.Fl display
+is given.
+.It Ev TZ
+The time zone; see
+.Xr tzset 3 .
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh EXAMPLES
+Display the watch in the upper right corner of the screen, from
+.Pa ~/.xsession :
+.Pp
+.Dl xflatclock -geometry 120x120-20+20 &
+.Pp
+Skip it when cycling through windows, in
+.Xr cwmrc 5 :
+.Pp
+.Dl ignore xflatclock
+.Sh SEE ALSO
+.Xr cwm 1 ,
+.Xr oclock 1 ,
+.Xr xclock 1 ,
+.Xr X 7
+.Sh AUTHORS
+.An Julien Guezennec
+.Sh CAVEATS
+The X server must support the RENDER and SHAPE extensions.
+Without XInput 2, the watch does not tilt.
