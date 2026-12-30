@@ -22,7 +22,7 @@ SUBDIR +=   xdriinfo glxgears glxinfo
 .endif
 
 # extras
-SUBDIR += cwm fvwm ssh-askpass sxpm video xterm xidle xlockmore \
+SUBDIR += cwm fvwm ssh-askpass sxpm video xflatclock xterm xidle xlockmore \
 	  xtsscale xvctl
 
 .include <bsd.subdir.mk>

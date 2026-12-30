@@ -841,6 +841,7 @@
 ./usr/X11R6/man/man1/xev.1
 ./usr/X11R6/man/man1/xeyes.1
 ./usr/X11R6/man/man1/xfd.1
+./usr/X11R6/man/man1/xflatclock.1
 ./usr/X11R6/man/man1/xfontsel.1
 ./usr/X11R6/man/man1/xgamma.1
 ./usr/X11R6/man/man1/xgc.1

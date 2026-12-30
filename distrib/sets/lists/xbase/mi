@@ -124,6 +124,7 @@
 ./usr/X11R6/bin/xev
 ./usr/X11R6/bin/xeyes
 ./usr/X11R6/bin/xfd
+./usr/X11R6/bin/xflatclock
 ./usr/X11R6/bin/xfontsel
 ./usr/X11R6/bin/xgamma
 ./usr/X11R6/bin/xgc
