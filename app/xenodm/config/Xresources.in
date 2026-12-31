@@ -100,16 +100,16 @@ xlogin*promptColor: white
 *Background: black
 #endif
 #ifdef bpp1
-xlogin*logoFileName: @XENODM_PIXMAPDIR@/OpenBSD_1bpp.xpm
+xlogin*logoFileName: @XENODM_PIXMAPDIR@/IABSD_1bpp.xpm
 #endif
 #ifdef bpp4
-xlogin*logoFileName: @XENODM_PIXMAPDIR@/OpenBSD_4bpp.xpm
+xlogin*logoFileName: @XENODM_PIXMAPDIR@/IABSD_4bpp.xpm
 #endif
 #ifdef bpp8
-xlogin*logoFileName: @XENODM_PIXMAPDIR@/OpenBSD_8bpp.xpm
+xlogin*logoFileName: @XENODM_PIXMAPDIR@/IABSD_8bpp.xpm
 #endif
 #ifdef bpp15
-xlogin*logoFileName: @XENODM_PIXMAPDIR@/OpenBSD_15bpp.xpm
+xlogin*logoFileName: @XENODM_PIXMAPDIR@/IABSD_15bpp.xpm
 #endif
 
 xlogin*useShape: true

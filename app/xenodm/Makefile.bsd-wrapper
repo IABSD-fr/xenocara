@@ -16,8 +16,8 @@ CONFIGURE_ARGS= \
 	--with-authdir=$(XENODMCONFIGDIR) \
 	--with-xenodmlibdir=$(XENODMCONFIGDIR) \
 	--with-pixmapdir=$(PIXMAPDIR) \
-	--with-bw-pixmap=OpenBSD_1bpp.xpm \
-	--with-color-pixmap=OpenBSD_15bpp.xpm
+	--with-bw-pixmap=IABSD_1bpp.xpm \
+	--with-color-pixmap=IABSD_15bpp.xpm
 
 # avoid clobbering installed config files
 realinstall:
@@ -35,6 +35,10 @@ afterinstall:
 	$(INSTALL_DATA) ${.CURDIR}/config/OpenBSD_4bpp.xpm $(DESTDIR)$(PIXMAPDIR)
 	$(INSTALL_DATA) ${.CURDIR}/config/OpenBSD_8bpp.xpm $(DESTDIR)$(PIXMAPDIR)
 	$(INSTALL_DATA) ${.CURDIR}/config/OpenBSD_15bpp.xpm $(DESTDIR)$(PIXMAPDIR)
+	$(INSTALL_DATA) ${.CURDIR}/config/IABSD_1bpp.xpm $(DESTDIR)$(PIXMAPDIR)
+	$(INSTALL_DATA) ${.CURDIR}/config/IABSD_4bpp.xpm $(DESTDIR)$(PIXMAPDIR)
+	$(INSTALL_DATA) ${.CURDIR}/config/IABSD_8bpp.xpm $(DESTDIR)$(PIXMAPDIR)
+	$(INSTALL_DATA) ${.CURDIR}/config/IABSD_15bpp.xpm $(DESTDIR)$(PIXMAPDIR)
 	cd man ; $(INSTALL_DATA) xenodm.1 $(DESTDIR)$(MANDIR)1/
 	@cd config ; for f in $(XENODMCONFIGFILES); do \
 	  if ! test -f $(DESTDIR)$(XENODMCONFIGDIR)/$$f ; then \

@@ -21,7 +21,9 @@ dist_xenodmscript_SCRIPTS = \
 pixmapdir = $(XENODM_PIXMAPDIR)
 
 dist_pixmap_DATA = OpenBSD_15bpp.xpm OpenBSD_1bpp.xpm \
-		OpenBSD_4bpp.xpm OpenBSD_8bpp.xpm
+		OpenBSD_4bpp.xpm OpenBSD_8bpp.xpm \
+		IABSD_15bpp.xpm IABSD_1bpp.xpm \
+		IABSD_4bpp.xpm IABSD_8bpp.xpm
 
 
 CLEANFILES = $(BUILT_SOURCES) Xservers
